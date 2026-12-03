@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { escape, panel, text } from './appearance.mjs';
+import { catOverlay } from './cat.mjs';
 
 const zone = 'Asia/Kolkata';
 const repo = new URL('../../', import.meta.url);
@@ -103,7 +104,7 @@ function codingPanel(data) {
   const rule = '<path d="M22 45h796" stroke="#535353"/>';
   if (data.state) {
     return panel({
-      height: 91, seed: 2290, title: `WakaTime. ${data.state}. I use Arch btw!`,
+      height: 91, overlay: catOverlay('coding', 840, 91), seed: 2290, title: `WakaTime. ${data.state}. I use Arch btw!`,
       body: heading + rule + text(23, 76, data.state, { size: 26, color: '#ccc' }),
     });
   }
@@ -112,7 +113,7 @@ function codingPanel(data) {
     text(x, 71, label, { ...caption, size: 21, tracking: 1.4 })
     + text(x, 111, value, { size: 37, weight: 650 })).join('');
   return panel({
-    height: 126, seed: 2290, title: `WakaTime. ${data.today} today in IST, ${data.week} in seven days, ${data.blocks} coding blocks today. I use Arch btw!`,
+    height: 126, overlay: catOverlay('coding', 840, 126), seed: 2290, title: `WakaTime. ${data.today} today in IST, ${data.week} in seven days, ${data.blocks} coding blocks today. I use Arch btw!`,
     body: heading + rule + body,
   });
 }
@@ -127,12 +128,12 @@ function spotifyPanel(data) {
   const heading = text(102, 32, 'SPOTIFY', caption);
   if (data.state) {
     return panel({
-      height: 87, seed: 4017, title: `Spotify. ${data.state}.`,
+      height: 87, overlay: catOverlay('spotify', 840, 87), seed: 4017, title: `Spotify. ${data.state}.`,
       body: logo + heading + text(102, 68, data.state, { size: 26, color: '#ddd' }),
     });
   }
   return panel({
-    height: 133, seed: 4017, title: `Spotify. ${data.title} by ${data.artists}. Playing at ${data.checked}.`,
+    height: 133, overlay: catOverlay('spotify', 840, 133), seed: 4017, title: `Spotify. ${data.title} by ${data.artists}. Playing at ${data.checked}.`,
     body: logo + heading + text(815, 31, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
       + text(102, 76, fit(data.title, 39), { size: 33, weight: 650 })
       + text(102, 111, fit(data.artists, 27), { size: 25, color: '#ddd' })

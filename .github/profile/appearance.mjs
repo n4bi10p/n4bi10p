@@ -57,7 +57,7 @@ export function text(x, y, value, {
   return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}"${tracking ? ` letter-spacing="${tracking}"` : ''}>${escape(value)}</text>`;
 }
 
-export function panel({ width = 840, height, title, body, seed, count = 10, tree = '', rules = '', background = '#101010', petalColor }) {
+export function panel({ width = 840, height, title, body, overlay = '', seed, count = 10, tree = '', rules = '', background = '#101010', petalColor }) {
   const edge = width < 500 ? 1 : 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img">
 <title>${escape(title)}</title>
@@ -69,6 +69,7 @@ export function panel({ width = 840, height, title, body, seed, count = 10, tree
 ${tree}${petals({ width, height, seed, count, color: petalColor })}
 ${rules}
 <g font-family="Geist, system-ui, sans-serif">${body}</g>
+${overlay}
 </g>
 </svg>\n`;
 }
