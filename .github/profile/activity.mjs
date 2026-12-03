@@ -160,10 +160,11 @@ function fit(value, max) {
 }
 
 const profileWidth = 840;
-const coverSize = 126;
+const coverSlotWidth = 126;
+const coverSize = 102;
 function spotifyPanel(data) {
   const id = 'spotify';
-  const left = data.cover ? coverSize + 22 : 22;
+  const left = data.cover ? coverSlotWidth + 22 : 22;
   const heading = text(left, 32, 'SPOTIFY', caption);
   if (data.state) {
     const height = 87;
@@ -172,18 +173,20 @@ function spotifyPanel(data) {
       body: heading + text(22, 73, data.state, { size: 26, color: '#ddd' }),
     }) };
   }
-  const height = data.cover ? coverSize : 133;
+  const height = data.cover ? 126 : 133;
+  const coverX = (coverSlotWidth - coverSize) / 2;
+  const coverY = (height - coverSize) / 2;
   const artwork = data.cover
-    ? `<image width="${coverSize}" height="${coverSize}" href="${data.cover.image}"/>`
+    ? `<image x="${coverX}" y="${coverY}" width="${coverSize}" height="${coverSize}" href="${data.cover.image}"/>`
     : '';
   const markup = panel({
     id, height, seed: 4017,
-    body: heading + text(profileWidth - 25, 32, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
+    body: artwork + heading + text(profileWidth - 25, 32, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
       + text(left, 78, fit(data.title, data.cover ? 35 : 42), { size: 29 })
       + text(left, 109, fit(data.artists, 27), { size: 23, color: '#ddd' })
       + text(profileWidth - 25, 109, data.checked, { size: 20, color: '#bcbcbc', anchor: 'end' }),
   });
-  return { id, height, markup: markup + artwork };
+  return { id, height, markup };
 }
 
 const hasSpotify = ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN']
