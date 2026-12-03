@@ -10,46 +10,4 @@ font-family="monospace" font-size="1.65"><text y="1"><tspan x="64">-=:.</tspan><
 <path fill="#d9d9d9" d="M0 0h840v41H0z"/><path stroke="#5a5a5a" d="M299 83H826"/>
 <g font-family="ui-monospace, Menlo, Consolas, monospace"><text x="22" y="28" font-size="20" fill="#111" font-weight="500" text-anchor="start" letter-spacing="3">ARCH LOADOUT</text><text x="818" y="28" font-size="16" fill="#111" font-weight="500" text-anchor="end" letter-spacing="1.1">FASTFETCH ↗</text><text x="299" y="75" font-size="26" fill="#f5f5f5" font-weight="500" text-anchor="start">n4bi10p@blackrose</text><text x="299" y="107" font-size="20" fill="#bbb" font-weight="500" text-anchor="start">Host</text><text x="423" y="107" font-size="22" fill="#f5f5f5" font-weight="500" text-anchor="start">Katana GF76</text><text x="299" y="128" font-size="20" fill="#bbb" font-weight="500" text-anchor="start">Kernel</text><text x="423" y="128" font-size="22" fill="#f5f5f5" font-weight="500" text-anchor="start">Linux 6.18.62-1-lts</text><text x="299" y="149" font-size="20" fill="#bbb" font-weight="500" text-anchor="start">Terminal</text><text x="423" y="149" font-size="22" fill="#f5f5f5" font-weight="500" text-anchor="start">kitty</text><text x="299" y="170" font-size="20" fill="#bbb" font-weight="500" text-anchor="start">CPU</text><text x="423" y="170" font-size="22" fill="#f5f5f5" font-weight="500" text-anchor="start">Intel Core i5-11400H</text><text x="299" y="191" font-size="20" fill="#bbb" font-weight="500" text-anchor="start">GPU</text><text x="423" y="191" font-size="22" fill="#f5f5f5" font-weight="500" text-anchor="start">NVIDIA GeForce GTX 1650</text><text x="299" y="212" font-size="20" fill="#bbb" font-weight="500" text-anchor="start">Memory</text><text x="423" y="212" font-size="22" fill="#f5f5f5" font-weight="500" text-anchor="start">32.00 GiB</text><g font-family="monospace" font-size="10.5" fill="#dedede" xml:space="preserve"><text x="25" y="62.0">                  -`</text><text x="25" y="70.2">                 .o+`</text><text x="25" y="78.4">                `ooo/</text><text x="25" y="86.6">               `+oooo:</text><text x="25" y="94.8">              `+oooooo:</text><text x="25" y="103.0">              -+oooooo+:</text><text x="25" y="111.2">            `/:-:++oooo+:</text><text x="25" y="119.4">           `/++++/+++++++:</text><text x="25" y="127.6">          `/++++++++++++++:</text><text x="25" y="135.8">         `/+++ooooooooooooo/`</text><text x="25" y="144.0">        ./ooosssso++osssssso+`</text><text x="25" y="152.2">       .oossssso-````/ossssss+`</text><text x="25" y="160.4">      -osssssso.      :ssssssso.</text><text x="25" y="168.6">     :osssssss/        osssso+++.</text><text x="25" y="176.8">    /ossssssss/        +ssssooo/-</text><text x="25" y="185.0">  `/ossssso+/:-        -:/+osssso+-</text><text x="25" y="193.2"> `+sso+:-`                 `.-/+oso:</text><text x="25" y="201.4">`++:.                           `-/+/</text><text x="25" y="209.6">.`                                 `/</text></g></g>
 </g>
-<style>@media (prefers-reduced-motion:reduce){.profile-cat{display:none}}</style><g class="profile-cat" aria-hidden="true" font-family="Geist, system-ui, sans-serif">
-<g visibility="hidden">
-<animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.639062;0.826562;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="translate" values="705.6 -41.2;705.6 -41.2;705.6 0.0;176.4 130.5;176.4 130.5;663.6 171.8;151.2 229.0;151.2 270.2;151.2 270.2" keyTimes="0;0.639062;0.65;0.6875;0.740625;0.778125;0.815625;0.826562;1" dur="32s" repeatCount="indefinite" calcMode="linear"/>
-<g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;-1 1;-1 1;1 1;-1 1;-1 1;-1 1;-1 1" keyTimes="0;0.639062;0.65;0.6875;0.740625;0.778125;0.815625;0.826562;1" dur="32s" repeatCount="indefinite" calcMode="discrete"/>
-<svg x="-24" y="-21" width="48" height="42" viewBox="0 0 32 28" overflow="hidden">
-<image width="96" height="28" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAcCAYAAACeeLqCAAABpklEQVR42u2aTbKDIAyAgeEEnNWda3euPSZXyNu8diiCSUBI2zQzbjDmSyThT+1xHOYncuJ+r0BW/EDbUGizE2P7CL4f5DQYY8yyLM+Gfd9nvrSP4Z8qoPAQMJ04wTmije+IzsCM4DXyHdMJmBW8Fn61A7Zte3ECyYYTPH2+RbTwHTIBYdkAN2aeSr6vTUCUSepu0cj3lDJc17WpdHtFA7/aARzoHc9p5c8+igAjKyDsA7A7IMb4vHp0WsfOO/mMJeW0+cVhwWPtFJ3WKhjBzzpCvAqcUBbAGwxHzUmQt1F0avH7Xme4Og8niIdjt/O5EkI42QwhsHVq8b9UQP5SakbSdopOzT52X5qf2kqvVp2S/bQDLMVwavyx5r3SYchb8kfvORw3S1rXvFS72vi28E0YZmz7/x2yV6sEDXx78VF+iCNZJljKcu2b+R4ZE6EEr419WEkmcMp4q4Jvkd9SyEetMUZ08rsoe7V8R8gC0sTUuPIwVD7mw2j+qPgd1QlBscI+DGV3/ReUZ0apVFt2vC0+SLJ74rfEXxOBkCEwOItAMIOHxf8HDv2QXQnzSI4AAAAASUVORK5CYII=" style="image-rendering:pixelated"><animate attributeName="x" values="0;-32;0" dur=".46s" calcMode="discrete" repeatCount="indefinite"/></image>
-</svg></g>
-<g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.085938;0.092578;1" calcMode="discrete" dur="256s" repeatCount="indefinite"/>
-<rect x="-102" y="-67" width="204" height="39" rx="2" fill="#121212" stroke="#969696"/>
-<path d="M-5 -28.5 0 -21 5 -28.5" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
-<text x="-93" y="-39" font-size="21" fill="#f5f5f5" font-weight="650" text-anchor="start">works on my cat</text>
-</g><g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.210938;0.217578;1" calcMode="discrete" dur="256s" repeatCount="indefinite"/>
-<rect x="-121" y="-67" width="242" height="39" rx="2" fill="#121212" stroke="#969696"/>
-<path d="M-5 -28.5 0 -21 5 -28.5" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
-<text x="-112" y="-39" font-size="21" fill="#f5f5f5" font-weight="650" text-anchor="start">PR approved by paw</text>
-</g><g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.335938;0.342578;1" calcMode="discrete" dur="256s" repeatCount="indefinite"/>
-<rect x="-164" y="-67" width="328" height="39" rx="2" fill="#121212" stroke="#969696"/>
-<path d="M-5 -28.5 0 -21 5 -28.5" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
-<text x="-155" y="-39" font-size="21" fill="#f5f5f5" font-weight="650" text-anchor="start">brb compiling my thoughts</text>
-</g><g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.460938;0.467578;1" calcMode="discrete" dur="256s" repeatCount="indefinite"/>
-<rect x="-139.5" y="-67" width="279" height="39" rx="2" fill="#121212" stroke="#969696"/>
-<path d="M-5 -28.5 0 -21 5 -28.5" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
-<text x="-130.5" y="-39" font-size="21" fill="#f5f5f5" font-weight="650" text-anchor="start">you debug? kinda cute</text>
-</g><g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.585938;0.592578;1" calcMode="discrete" dur="256s" repeatCount="indefinite"/>
-<rect x="-164" y="-67" width="328" height="39" rx="2" fill="#121212" stroke="#969696"/>
-<path d="M-5 -28.5 0 -21 5 -28.5" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
-<text x="-155" y="-39" font-size="21" fill="#f5f5f5" font-weight="650" text-anchor="start">bugs are just side quests</text>
-</g><g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.710938;0.717578;1" calcMode="discrete" dur="256s" repeatCount="indefinite"/>
-<rect x="-172.4" y="-67" width="390" height="39" rx="2" fill="#121212" stroke="#969696"/>
-<path d="M-5 -28.5 0 -21 5 -28.5" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
-<text x="-163.4" y="-39" font-size="21" fill="#f5f5f5" font-weight="650" text-anchor="start">merge? i thought you said meow</text>
-</g><g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.835938;0.842578;1" calcMode="discrete" dur="256s" repeatCount="indefinite"/>
-<rect x="-133" y="-67" width="266" height="39" rx="2" fill="#121212" stroke="#969696"/>
-<path d="M-5 -28.5 0 -21 5 -28.5" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
-<text x="-124" y="-39" font-size="21" fill="#f5f5f5" font-weight="650" text-anchor="start">i nap between builds</text>
-</g><g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.960938;0.967578;1" calcMode="discrete" dur="256s" repeatCount="indefinite"/>
-<rect x="-121" y="-67" width="242" height="39" rx="2" fill="#121212" stroke="#969696"/>
-<path d="M-5 -28.5 0 -21 5 -28.5" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
-<text x="-112" y="-39" font-size="21" fill="#f5f5f5" font-weight="650" text-anchor="start">hit me up @n4bi10p</text>
-</g>
-</g></g>
 </svg>

@@ -26,4 +26,4 @@ After Spotify redirects, the browser may show a connection error. Copy the full 
 
 ## Refresh
 
-Once the workflow is on `main` and the secrets are present, run **Refresh profile activity** from the Actions tab for the first fetch. It is scheduled every 15 minutes and commits only when the rendered panel or song link changes. GitHub’s scheduler and image caches can delay what visitors see. The song panel shows when Spotify reported active playback and links to the track. Paused, local, and idle playback leave the song title out. Previously published totals and tracks remain in the public Git history.
+Once the workflow is on `main` and the secrets are present, run **Refresh profile activity** from the Actions tab for the first fetch. It is scheduled every 15 minutes and commits only when the rendered card or song links change. GitHub’s scheduler and image caches can delay what visitors see. The Spotify link under the card opens the active track. Paused, local, and idle playback leave the song title out. Previously published totals, tracks, and embedded cover art remain in the public Git history.

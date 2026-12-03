@@ -57,19 +57,15 @@ export function text(x, y, value, {
   return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}"${tracking ? ` letter-spacing="${tracking}"` : ''}>${escape(value)}</text>`;
 }
 
-export function panel({ width = 840, height, title, body, overlay = '', seed, count = 10, tree = '', rules = '', background = '#101010', petalColor }) {
+export const profileStyles = `<style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:400 700}@media (prefers-reduced-motion:reduce){.petals,.profile-cat,.ichigo-motion{display:none}}</style>`;
+
+export function panel({ id, width = 840, height, body, seed, count = 10, background = '#101010' }) {
   const edge = width < 500 ? 1 : 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img">
-<title>${escape(title)}</title>
-<style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:400 700}@media (prefers-reduced-motion:reduce){.petals{display:none}}</style>
-<path fill="#969696" d="M0 0h${width}v${height}H0z"/>
-<defs><clipPath id="inside"><path d="M${edge} 0h${width - 2 * edge}v${height - edge}H${edge}z"/></clipPath></defs>
-<g clip-path="url(#inside)">
+  return `<path fill="#969696" d="M0 0h${width}v${height}H0z"/>
+<defs><clipPath id="${id}-inside"><path d="M${edge} 0h${width - 2 * edge}v${height - edge}H${edge}z"/></clipPath></defs>
+<g clip-path="url(#${id}-inside)">
 <path fill="${background}" d="M0 0h${width}v${height}H0z"/>
-${tree}${petals({ width, height, seed, count, color: petalColor })}
-${rules}
+${petals({ width, height, seed, count })}
 <g font-family="ui-monospace, Menlo, Consolas, monospace">${body}</g>
-</g>
-${overlay}
-</svg>\n`;
+</g>`;
 }

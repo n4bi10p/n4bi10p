@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { escape, panel, text } from './appearance.mjs';
-import { catOverlay } from './cat.mjs';
+import { profileCard } from './card.mjs';
 
 const zone = 'Asia/Kolkata';
 const repo = new URL('../../', import.meta.url);
@@ -68,17 +68,35 @@ async function coding() {
   return { today: formatHours(seconds(daily)), week: formatHours(weekly), blocks: blocks.length };
 }
 
-function albumCover(album) {
+async function albumCover(album) {
   if (!Array.isArray(album?.images)) return null;
   const images = album.images.filter((image) =>
     typeof image?.url === 'string' && /^https:\/\/(?:i\.scdn\.co|image-cdn-[a-z]{2}\.spotifycdn\.com)\/image\/[a-z0-9]+$/i.test(image.url)
     && (image.width == null || image.height == null || image.width === image.height));
   const image = images.findLast(({ width }) => width >= 256) ?? images[0];
   if (!image) return null;
-  const name = typeof album.name === 'string' && clean(album.name);
+  // A self-contained SVG image cannot load a remote cover inside GitHub's README.
+  const maxBytes = 512 * 1024;
+  let bytes;
+  try {
+    const response = await fetch(image.url, { redirect: 'error', signal: AbortSignal.timeout(5000) });
+    if (!response.ok || !response.body || Number(response.headers.get('content-length')) > maxBytes) return null;
+    const chunks = [];
+    let length = 0;
+    for await (const chunk of response.body) {
+      length += chunk.length;
+      if (length > maxBytes) return null;
+      chunks.push(chunk);
+    }
+    bytes = Buffer.concat(chunks, length);
+  } catch {
+    return null;
+  }
+  const mime = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff ? 'image/jpeg'
+    : bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')) ? 'image/png' : null;
+  if (!mime) return null;
   return {
-    image: image.url,
-    alt: name ? `Album artwork for ${name}` : 'Album artwork',
+    image: `data:${mime};base64,${bytes.toString('base64')}`,
     url: /^[a-zA-Z0-9]{22}$/.test(album.id ?? '') ? `${spotifyHome}album/${album.id}` : null,
   };
 }
@@ -106,7 +124,7 @@ async function playing() {
   const artists = track.artists.map(({ name }) => clean(name)).join(', ');
   return {
     title: clean(track.name), artists, url: `${spotifyHome}track/${track.id}`,
-    cover: albumCover(track.album),
+    cover: await albumCover(track.album),
     checked: `${today} · ${timeFormat.format(now)} IST`,
   };
 }
@@ -114,23 +132,26 @@ async function playing() {
 const caption = { size: 20, color: '#bcbcbc', tracking: 1 };
 
 function codingPanel(data) {
+  const id = 'coding';
   const heading = text(23, 32, 'WAKATIME', caption)
     + text(815, 32, '“I use Arch btw!”', { size: 24, anchor: 'end' });
   const rule = '<path d="M22 45h796" stroke="#535353"/>';
   if (data.state) {
-    return panel({
-      height: 91, overlay: catOverlay('coding', 840, 91), seed: 2290, title: `WakaTime. ${data.state}. I use Arch btw!`,
+    const height = 91;
+    return { id, height, markup: panel({
+      id, height, seed: 2290,
       body: heading + rule + text(23, 76, data.state, { size: 26, color: '#ccc' }),
-    });
+    }) };
   }
   const stats = [[23, 'TODAY · IST', data.today], [303, 'LAST 7 DAYS', data.week], [584, 'BLOCKS TODAY', String(data.blocks)]];
   const body = stats.map(([x, label, value]) =>
     text(x, 71, label, { ...caption, size: 19 })
     + text(x, 111, value, { size: 32 })).join('');
-  return panel({
-    height: 126, overlay: catOverlay('coding', 840, 126), seed: 2290, title: `WakaTime. ${data.today} today in IST, ${data.week} in seven days, ${data.blocks} coding blocks today. I use Arch btw!`,
+  const height = 126;
+  return { id, height, markup: panel({
+    id, height, seed: 2290,
     body: heading + rule + body,
-  });
+  }) };
 }
 
 function fit(value, max) {
@@ -140,37 +161,29 @@ function fit(value, max) {
 
 const profileWidth = 840;
 const coverSize = 126;
-const coverShare = 100 * coverSize / profileWidth;
-
 function spotifyPanel(data) {
-  const heading = text(22, 32, 'SPOTIFY', caption);
+  const id = 'spotify';
+  const left = data.cover ? coverSize + 22 : 22;
+  const heading = text(left, 32, 'SPOTIFY', caption);
   if (data.state) {
-    return panel({
-      height: 87, overlay: catOverlay('spotify', profileWidth, 87), seed: 4017, title: `Spotify. ${data.state}.`,
+    const height = 87;
+    return { id, height, markup: panel({
+      id, height, seed: 4017,
       body: heading + text(22, 73, data.state, { size: 26, color: '#ddd' }),
-    });
+    }) };
   }
-  // The two adjacent images use the same source height and proportional widths.
-  const leftInset = data.cover ? coverSize : 0;
-  const width = profileWidth - leftInset;
   const height = data.cover ? coverSize : 133;
-  return panel({
-    width, height, overlay: catOverlay('spotify', width, height, { leftInset }), seed: 4017,
-    title: `Spotify. ${data.title} by ${data.artists}. Playing at ${data.checked}.`,
-    body: heading + text(width - 25, 32, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
-      + text(22, 78, fit(data.title, data.cover ? 35 : 42), { size: 29 })
-      + text(22, 109, fit(data.artists, 27), { size: 23, color: '#ddd' })
-      + text(width - 25, 109, data.checked, { size: 20, color: '#bcbcbc', anchor: 'end' }),
-  });
-}
-
-function spotifyRow(data, alt, path) {
-  const link = data.url ?? spotifyHome;
-  const cover = data.cover
-    ? `<a href="${data.cover.url ?? link}"><img align="absmiddle" width="${coverShare}%" src="${escape(data.cover.image)}" alt="${escape(data.cover.alt)}"></a>`
+  const artwork = data.cover
+    ? `<image width="${coverSize}" height="${coverSize}" href="${data.cover.image}"/>`
     : '';
-  const panelShare = data.cover ? 100 - coverShare : 100;
-  return `<div>${cover}<a href="${link}"><img align="absmiddle" width="${panelShare}%" src="${path}" alt="${escape(alt)}"></a></div>`;
+  const markup = panel({
+    id, height, seed: 4017,
+    body: heading + text(profileWidth - 25, 32, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
+      + text(left, 78, fit(data.title, data.cover ? 35 : 42), { size: 29 })
+      + text(left, 109, fit(data.artists, 27), { size: 23, color: '#ddd' })
+      + text(profileWidth - 25, 109, data.checked, { size: 20, color: '#bcbcbc', anchor: 'end' }),
+  });
+  return { id, height, markup: markup + artwork };
 }
 
 const hasSpotify = ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN']
@@ -183,34 +196,46 @@ const [waka, spotify] = await Promise.all([
 const readme = new URL('readme.md', repo);
 const contents = await readFile(readme, 'utf8');
 const region = /(?<=<!-- activity:start -->\n)[\s\S]*?(?=\n<!-- activity:end -->)/;
+const linksRegion = /(?<=<!-- activity:links:start -->\n)[\s\S]*?(?=\n<!-- activity:links:end -->)/;
 const previous = contents.match(region)?.[0];
-if (!previous) throw new Error('README activity markers missing');
+if (previous === undefined || !linksRegion.test(contents)) throw new Error('README activity markers missing');
 const codingAlt = waka.state ? `WakaTime. ${waka.state}.`
   : `WakaTime. ${waka.today} today in IST. ${waka.week} in seven days. ${waka.blocks} coding blocks today.`;
 const spotifyAlt = spotify.state ? `Spotify. ${spotify.state}.`
   : `Spotify. ${spotify.title} by ${spotify.artists}. Playing at ${spotify.checked}.`;
+const alt = [
+  'Nabil Shaikh (@n4bi10p). cyberpsycho. AI and Web3 developer, 6× hackathon winner, Pune.',
+  'Ichigo and a pixel cat under a falling cherry blossom tree.',
+  'Projects: ZEXVRO, agent-ready PaaS on Stellar. DEDSEC, private paid access on Midnight. FAIR, a Pune tech community I co-founded.',
+  'Tech stack: Python, C++, TypeScript, Rust, JavaScript, Solidity, React, Next.js, Node.js, NestJS, Docker, Linux, AWS, Azure, GCP, Supabase, MongoDB, MySQL, Stellar/Soroban, Midnight, and Aptos. AI tools: Codex, AGY, Claude Code, T3 Code, and Cursor.',
+  codingAlt, 'I use Arch btw!', spotifyAlt,
+  'Arch loadout: n4bi10p@blackrose. Host: Katana GF76. Kernel: Linux 6.18.62-1-lts. Terminal: kitty. CPU: Intel Core i5-11400H. GPU: NVIDIA GeForce GTX 1650. Memory: 32.00 GiB.',
+].join(' ');
+const codingArt = codingPanel(waka);
+const spotifyArt = spotifyPanel(spotify);
 // A new URL prevents stale SVGs from being reused by the profile image cache.
-const illustrations = new Map([
-  ['coding', codingPanel(waka)],
-  ['spotify', spotifyPanel(spotify)],
-].map(([name, svg]) => {
+const illustrations = await Promise.all([false, true].map(async (narrow) => {
+  const svg = await profileCard({ narrow, coding: codingArt, spotify: spotifyArt, alt });
   const version = createHash('sha256').update(svg).digest('hex').slice(0, 16);
-  return [name, { path: `assets/activity/${name}-${version}.svg`, svg }];
+  return { path: `assets/activity/card-${version}.svg`, svg };
 }));
-const codingPath = illustrations.get('coding').path;
-const spotifyPath = illustrations.get('spotify').path;
-const block = [
-  `<div><img align="absmiddle" width="100%" src="${codingPath}" alt="${escape(codingAlt)} I use Arch btw!"></div>`,
-  spotifyRow(spotify, spotifyAlt, spotifyPath),
-].join('\n');
+const [desktop, mobile] = illustrations;
+const raw = 'https://raw.githubusercontent.com/n4bi10p/n4bi10p/main/';
+const block = `<div><picture><source media="(max-width: 540px)" srcset="${raw}${mobile.path}"><img align="absmiddle" width="100%" src="${raw}${desktop.path}" alt="${escape(alt)}"></picture></div>`;
+const links = [
+  `<a href="${spotify.url ?? spotifyHome}">Spotify ↗</a>`,
+  spotify.cover?.url && `<a href="${spotify.cover.url}">Album ↗</a>`,
+  '<a href="assets/mono/arch.svg">Fastfetch ↗</a>',
+].filter(Boolean).join(' · ');
 
 await mkdir(new URL('assets/activity/', repo), { recursive: true });
-await Promise.all([...illustrations.values()].map(({ path, svg }) => writeFile(new URL(path, repo), svg)));
-await writeFile(readme, contents.replace(region, () => block));
+await Promise.all(illustrations.map(({ path, svg }) => writeFile(new URL(path, repo), svg)));
+await writeFile(readme, contents.replace(region, () => block).replace(linksRegion, () => `<div><sub>${links}</sub></div>`));
 
-const oldPaths = [...previous.matchAll(/src="(assets\/activity\/(?:coding|spotify)-[0-9a-f]{16}\.svg)"/g)]
+const current = new Set(illustrations.map(({ path }) => path));
+const oldPaths = [...previous.matchAll(/(?:src|srcset)="(?:https:\/\/raw\.githubusercontent\.com\/n4bi10p\/n4bi10p\/main\/)?(assets\/activity\/(?:card|coding|spotify)-[0-9a-f]{16}\.svg)"/g)]
   .map(([, path]) => path)
-  .filter((path) => path !== codingPath && path !== spotifyPath);
+  .filter((path) => !current.has(path));
 await Promise.all(oldPaths.map((path) => rm(new URL(path, repo), { force: true })));
 // Let Actions publish the explicit unavailable state, then flag the failed API check.
 if (waka.failed || spotify.failed) process.exitCode = 1;
