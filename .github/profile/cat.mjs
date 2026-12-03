@@ -12,50 +12,33 @@ function intermittent(start, end, duration) {
   return `<animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;${time(start, duration)};${time(end, duration)};1" calcMode="discrete" dur="${duration}s" repeatCount="indefinite"/>`;
 }
 
-const speechPlacement = {
-  coding: { right: 622, top: 6 },
-  spotify: { right: 549, top: 5 },
-  arch: { right: 694, top: 4 },
-};
-
-function wrap(greeting, limit) {
-  const lines = [];
-  let line = '';
-  for (const word of greeting.split(' ')) {
-    if (line && line.length + word.length + 1 > limit) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = line ? `${line} ${word}` : word;
-    }
-  }
-  return [...lines, line];
+function speechLayout(section, width, spriteHeight) {
+  if (!section.greet) return null;
+  const fontSize = width < 500 ? 14 : 21;
+  const padding = width < 500 ? 7 : 9;
+  const height = fontSize + 2 * padding;
+  const tipY = -spriteHeight / 2;
+  const y = tipY - 7 - height;
+  return { fontSize, padding, height, tipY, y, clearance: 4 - y };
 }
 
-function speech(name, section, width, height) {
-  if (!section.greet) return '';
+function speech(section, width, layout) {
+  if (!layout) return '';
   const [start, end] = section.greet;
-  const narrow = width < 500;
-  const fontSize = narrow ? 12 : 21;
-  const lineHeight = fontSize + 4;
-  const padding = narrow ? 6 : 9;
+  const [, stopX] = section.path.find(([t]) => t === start);
+  const catX = stopX * width;
+  const { fontSize, padding, height, tipY, y } = layout;
+  const base = y + height;
 
   return section.greetings.map((greeting, index) => {
-    // Keep the live metrics and track metadata visible while the cat talks.
-    const lines = narrow ? wrap(greeting, 16) : [greeting];
-    const longest = Math.max(...lines.map((line) => line.length));
-    const boxWidth = Math.ceil(longest * fontSize * .59) + 2 * padding;
-    const boxHeight = lines.length * lineHeight + 2 * padding - 4;
-    const { right, top } = speechPlacement[name];
-    const x = narrow ? 12 : right - boxWidth;
-    const y = narrow ? height - boxHeight - 6 : top;
+    const boxWidth = Math.ceil(greeting.length * fontSize * .59) + 2 * padding;
+    const x = Math.max(4 - catX, Math.min(width - catX - boxWidth - 4, -boxWidth / 2));
     const duration = route.seconds * section.greetings.length;
     const shift = route.seconds * index;
-    const copy = lines.map((line, row) =>
-      text(x + padding, y + fontSize + padding - 2 + row * lineHeight, line, { size: fontSize, weight: 650 })).join('');
     return `<g visibility="hidden">${intermittent(shift + start, shift + end, duration)}
-<rect x="${x}" y="${y}" width="${boxWidth}" height="${boxHeight}" rx="2" fill="#121212" stroke="#969696"/>
-${copy}
+<rect x="${x}" y="${y}" width="${boxWidth}" height="${height}" rx="2" fill="#121212" stroke="#969696"/>
+<path d="M-5 ${base - .5} 0 ${tipY} 5 ${base - .5}" fill="#121212" stroke="#969696" stroke-linejoin="round"/>
+${text(x + padding, y + fontSize + padding - 2, greeting, { size: fontSize, weight: 650 })}
 </g>`;
   }).join('');
 }
@@ -69,10 +52,15 @@ export function catOverlay(name, width, height, { column = 0, row = 0 } = {}) {
   const offsetY = tile ? height * row : 0;
   const size = tile ? 37 : width < 500 ? 36 : 48;
   const spriteHeight = size * 28 / 32;
+  const layout = speechLayout(section, width, spriteHeight);
   const steps = [path[0], ...path, path.at(-1)];
   const times = [0, ...path.map(([t]) => time(t, route.seconds)), 1].join(';');
-  const positions = steps.map(([, x, y]) =>
-    `${(x * sceneWidth - offsetX).toFixed(1)} ${(y * height - offsetY).toFixed(1)}`).join(';');
+  const positions = steps.map(([t, x, y]) => {
+    const panelY = y * height - offsetY;
+    const greeting = layout && t >= section.greet[0] && t <= section.greet[1];
+    const catY = greeting ? Math.max(panelY, layout.clearance) : panelY;
+    return `${(x * sceneWidth - offsetX).toFixed(1)} ${catY.toFixed(1)}`;
+  }).join(';');
   let facing = 1;
   const directions = steps.map(([, x], i) => {
     const next = steps[i + 1]?.[1];
@@ -90,7 +78,7 @@ ${intermittent(start, end, route.seconds)}
 <g><animateTransform attributeName="transform" type="scale" values="${directions}" keyTimes="${times}" dur="${route.seconds}s" repeatCount="indefinite" calcMode="discrete"/>
 <svg x="${-size / 2}" y="${-spriteHeight / 2}" width="${size}" height="${spriteHeight}" viewBox="0 0 32 28" overflow="hidden">
 <image width="96" height="28" href="data:image/png;base64,${sprite}" style="image-rendering:pixelated"><animate attributeName="x" values="0;-32;0" dur=".46s" calcMode="discrete" repeatCount="indefinite"/></image>
-</svg></g></g>
-${speech(name, section, width, height)}
-</g>`;
+</svg></g>
+${speech(section, width, layout)}
+</g></g>`;
 }

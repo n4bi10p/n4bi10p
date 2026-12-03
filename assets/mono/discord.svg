@@ -8,6 +8,7 @@
 <g class="petals" aria-hidden="true" fill="#878787" font-family="monospace"><text opacity="0.46" font-size="11">*<animateMotion path="M11.4,-12.0 L15.8,-6.8 L16.9,-1.6 L14.0,3.6 L9.3,8.9 L6.4,14.1 L7.6,19.3 L11.9,24.5 L16.3,29.7 L17.4,34.9 L14.5,40.1 L9.9,45.4 L7.0,50.6 L8.1,55.8 L12.5,61.0" dur="6.19s" begin="-1.70s" repeatCount="indefinite"/></text><text opacity="0.54" font-size="12">+<animateMotion path="M159.2,-12.0 L163.8,-6.8 L164.5,-1.6 L160.2,3.6 L153.7,8.9 L149.4,14.1 L150.0,19.3 L154.7,24.5 L159.3,29.7 L160.0,34.9 L155.7,40.1 L149.2,45.4 L144.9,50.6 L145.5,55.8 L150.2,61.0" dur="7.27s" begin="-5.48s" repeatCount="indefinite"/></text><text opacity="0.36" font-size="12">.<animateMotion path="M88.3,-12.0 L94.8,-6.8 L96.0,-1.6 L90.7,3.6 L82.5,8.9 L77.2,14.1 L78.4,19.3 L84.9,24.5 L91.5,29.7 L92.7,34.9 L87.4,40.1 L79.1,45.4 L73.8,50.6 L75.1,55.8 L81.6,61.0" dur="8.29s" begin="-6.53s" repeatCount="indefinite"/></text><text opacity="0.38" font-size="8">:<animateMotion path="M12.9,-12.0 L19.6,-6.8 L21.0,-1.6 L16.0,3.6 L8.1,8.9 L3.1,14.1 L4.6,19.3 L11.3,24.5 L17.9,29.7 L19.4,34.9 L14.4,40.1 L6.5,45.4 L1.5,50.6 L2.9,55.8 L9.6,61.0" dur="7.19s" begin="-1.36s" repeatCount="indefinite"/></text><text opacity="0.45" font-size="12">*<animateMotion path="M8.9,-12.0 L12.6,-6.8 L12.4,-1.6 L7.6,3.6 L0.6,8.9 L-4.3,14.1 L-4.4,19.3 L-0.8,24.5 L2.9,29.7 L2.8,34.9 L-2.1,40.1 L-9.1,45.4 L-13.9,50.6 L-14.1,55.8 L-10.4,61.0" dur="6.00s" begin="-0.88s" repeatCount="indefinite"/></text></g>
 
 <g font-family="Geist, system-ui, sans-serif"><text x="15" y="32" font-size="26" fill="#f5f5f5" font-weight="650" text-anchor="start">Discord</text><path d="M180 31l13-13m-8 0h8v8" fill="none" stroke="#f5f5f5" stroke-width="1.6"/></g>
+</g>
 <style>@media (prefers-reduced-motion:reduce){.profile-cat{display:none}}</style><g class="profile-cat" aria-hidden="true" font-family="Geist, system-ui, sans-serif">
 <g visibility="hidden">
 <animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.804688;0.996875;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/>
@@ -15,8 +16,7 @@
 <g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;-1 1;1 1;1 1;-1 1;1 1;1 1;1 1" keyTimes="0;0.804688;0.815625;0.835938;0.896875;0.915625;0.976563;0.996875;1" dur="32s" repeatCount="indefinite" calcMode="discrete"/>
 <svg x="-18.5" y="-16.1875" width="37" height="32.375" viewBox="0 0 32 28" overflow="hidden">
 <image width="96" height="28" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAcCAYAAACeeLqCAAABpklEQVR42u2aTbKDIAyAgeEEnNWda3euPSZXyNu8diiCSUBI2zQzbjDmSyThT+1xHOYncuJ+r0BW/EDbUGizE2P7CL4f5DQYY8yyLM+Gfd9nvrSP4Z8qoPAQMJ04wTmije+IzsCM4DXyHdMJmBW8Fn61A7Zte3ECyYYTPH2+RbTwHTIBYdkAN2aeSr6vTUCUSepu0cj3lDJc17WpdHtFA7/aARzoHc9p5c8+igAjKyDsA7A7IMb4vHp0WsfOO/mMJeW0+cVhwWPtFJ3WKhjBzzpCvAqcUBbAGwxHzUmQt1F0avH7Xme4Og8niIdjt/O5EkI42QwhsHVq8b9UQP5SakbSdopOzT52X5qf2kqvVp2S/bQDLMVwavyx5r3SYchb8kfvORw3S1rXvFS72vi28E0YZmz7/x2yV6sEDXx78VF+iCNZJljKcu2b+R4ZE6EEr419WEkmcMp4q4Jvkd9SyEetMUZ08rsoe7V8R8gC0sTUuPIwVD7mw2j+qPgd1QlBscI+DGV3/ReUZ0apVFt2vC0+SLJ74rfEXxOBkCEwOItAMIOHxf8HDv2QXQnzSI4AAAAASUVORK5CYII=" style="image-rendering:pixelated"><animate attributeName="x" values="0;-32;0" dur=".46s" calcMode="discrete" repeatCount="indefinite"/></image>
-</svg></g></g>
+</svg></g>
 
-</g>
-</g>
+</g></g>
 </svg>

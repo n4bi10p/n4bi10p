@@ -8,6 +8,7 @@
 <g class="petals" aria-hidden="true" fill="#878787" font-family="monospace"><text opacity="0.43" font-size="12">*<animateMotion path="M170.8,-12.0 L178.8,-6.8 L181.6,-1.6 L178.0,3.6 L171.6,8.9 L168.0,14.1 L170.9,19.3 L178.8,24.5 L186.8,29.7 L189.6,34.9 L186.1,40.1 L179.6,45.4 L176.1,50.6 L178.9,55.8 L186.9,61.0" dur="7.71s" begin="-0.32s" repeatCount="indefinite"/></text><text opacity="0.45" font-size="9">+<animateMotion path="M193.8,-12.0 L199.3,-6.8 L200.4,-1.6 L196.1,3.6 L189.4,8.9 L185.1,14.1 L186.2,19.3 L191.7,24.5 L197.1,29.7 L198.2,34.9 L193.9,40.1 L187.2,45.4 L182.9,50.6 L184.0,55.8 L189.5,61.0" dur="6.37s" begin="-1.87s" repeatCount="indefinite"/></text><text opacity="0.35" font-size="9">.<animateMotion path="M118.3,-12.0 L126.2,-6.8 L129.0,-1.6 L125.4,3.6 L118.9,8.9 L115.3,14.1 L118.1,19.3 L126.0,24.5 L134.0,29.7 L136.8,34.9 L133.1,40.1 L126.6,45.4 L123.0,50.6 L125.8,55.8 L133.7,61.0" dur="5.70s" begin="-3.42s" repeatCount="indefinite"/></text><text opacity="0.52" font-size="9">:<animateMotion path="M190.6,-12.0 L196.5,-6.8 L197.6,-1.6 L192.4,3.6 L184.5,8.9 L179.3,14.1 L180.4,19.3 L186.3,24.5 L192.3,29.7 L193.4,34.9 L188.2,40.1 L180.3,45.4 L175.1,50.6 L176.1,55.8 L182.1,61.0" dur="6.99s" begin="-6.69s" repeatCount="indefinite"/></text><text opacity="0.45" font-size="13">*<animateMotion path="M136.4,-12.0 L143.3,-6.8 L145.0,-1.6 L140.3,3.6 L132.7,8.9 L127.9,14.1 L129.6,19.3 L136.6,24.5 L143.5,29.7 L145.2,34.9 L140.5,40.1 L132.8,45.4 L128.1,50.6 L129.8,55.8 L136.7,61.0" dur="5.90s" begin="-3.54s" repeatCount="indefinite"/></text></g>
 
 <g font-family="Geist, system-ui, sans-serif"><text x="15" y="32" font-size="26" fill="#f5f5f5" font-weight="650" text-anchor="start">Telegram</text><path d="M180 31l13-13m-8 0h8v8" fill="none" stroke="#f5f5f5" stroke-width="1.6"/></g>
+</g>
 <style>@media (prefers-reduced-motion:reduce){.profile-cat{display:none}}</style><g class="profile-cat" aria-hidden="true" font-family="Geist, system-ui, sans-serif">
 <g visibility="hidden">
 <animate attributeName="visibility" values="hidden;visible;hidden;hidden" keyTimes="0;0.804688;0.996875;1" calcMode="discrete" dur="32s" repeatCount="indefinite"/>
@@ -15,8 +16,7 @@
 <g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;-1 1;1 1;1 1;-1 1;1 1;1 1;1 1" keyTimes="0;0.804688;0.815625;0.835938;0.896875;0.915625;0.976563;0.996875;1" dur="32s" repeatCount="indefinite" calcMode="discrete"/>
 <svg x="-18.5" y="-16.1875" width="37" height="32.375" viewBox="0 0 32 28" overflow="hidden">
 <image width="96" height="28" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAcCAYAAACeeLqCAAABpklEQVR42u2aTbKDIAyAgeEEnNWda3euPSZXyNu8diiCSUBI2zQzbjDmSyThT+1xHOYncuJ+r0BW/EDbUGizE2P7CL4f5DQYY8yyLM+Gfd9nvrSP4Z8qoPAQMJ04wTmije+IzsCM4DXyHdMJmBW8Fn61A7Zte3ECyYYTPH2+RbTwHTIBYdkAN2aeSr6vTUCUSepu0cj3lDJc17WpdHtFA7/aARzoHc9p5c8+igAjKyDsA7A7IMb4vHp0WsfOO/mMJeW0+cVhwWPtFJ3WKhjBzzpCvAqcUBbAGwxHzUmQt1F0avH7Xme4Og8niIdjt/O5EkI42QwhsHVq8b9UQP5SakbSdopOzT52X5qf2kqvVp2S/bQDLMVwavyx5r3SYchb8kfvORw3S1rXvFS72vi28E0YZmz7/x2yV6sEDXx78VF+iCNZJljKcu2b+R4ZE6EEr419WEkmcMp4q4Jvkd9SyEetMUZ08rsoe7V8R8gC0sTUuPIwVD7mw2j+qPgd1QlBscI+DGV3/ReUZ0apVFt2vC0+SLJ74rfEXxOBkCEwOItAMIOHxf8HDv2QXQnzSI4AAAAASUVORK5CYII=" style="image-rendering:pixelated"><animate attributeName="x" values="0;-32;0" dur=".46s" calcMode="discrete" repeatCount="indefinite"/></image>
-</svg></g></g>
+</svg></g>
 
-</g>
-</g>
+</g></g>
 </svg>

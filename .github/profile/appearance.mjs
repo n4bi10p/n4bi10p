@@ -69,7 +69,7 @@ export function panel({ width = 840, height, title, body, overlay = '', seed, co
 ${tree}${petals({ width, height, seed, count, color: petalColor })}
 ${rules}
 <g font-family="Geist, system-ui, sans-serif">${body}</g>
-${overlay}
 </g>
+${overlay}
 </svg>\n`;
 }
