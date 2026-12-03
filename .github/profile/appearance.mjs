@@ -68,7 +68,7 @@ export function panel({ width = 840, height, title, body, overlay = '', seed, co
 <path fill="${background}" d="M0 0h${width}v${height}H0z"/>
 ${tree}${petals({ width, height, seed, count, color: petalColor })}
 ${rules}
-<g font-family="Geist, system-ui, sans-serif">${body}</g>
+<g font-family="ui-monospace, Menlo, Consolas, monospace">${body}</g>
 </g>
 ${overlay}
 </svg>\n`;

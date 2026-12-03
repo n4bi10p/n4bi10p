@@ -4,8 +4,6 @@ import { catOverlay } from './cat.mjs';
 
 const zone = 'Asia/Kolkata';
 const repo = new URL('../../', import.meta.url);
-const icon = (await readFile(new URL('spotify-icon.svg', import.meta.url), 'utf8'))
-  .replace(/^<\?xml[^>]*\?>/, '');
 const spotifyHome = 'https://open.spotify.com/';
 const now = new Date();
 const dateFormat = new Intl.DateTimeFormat('en-CA', { timeZone: zone });
@@ -112,7 +110,7 @@ async function playing() {
   };
 }
 
-const caption = { size: 20, color: '#bcbcbc', weight: 650, tracking: 2 };
+const caption = { size: 20, color: '#bcbcbc', tracking: 1 };
 
 function codingPanel(data) {
   const heading = text(23, 32, 'WAKATIME', caption)
@@ -126,8 +124,8 @@ function codingPanel(data) {
   }
   const stats = [[23, 'TODAY · IST', data.today], [303, 'LAST 7 DAYS', data.week], [584, 'BLOCKS TODAY', String(data.blocks)]];
   const body = stats.map(([x, label, value]) =>
-    text(x, 71, label, { ...caption, size: 21, tracking: 1.4 })
-    + text(x, 111, value, { size: 37, weight: 650 })).join('');
+    text(x, 71, label, { ...caption, size: 19 })
+    + text(x, 111, value, { size: 32 })).join('');
   return panel({
     height: 126, overlay: catOverlay('coding', 840, 126), seed: 2290, title: `WakaTime. ${data.today} today in IST, ${data.week} in seven days, ${data.blocks} coding blocks today. I use Arch btw!`,
     body: heading + rule + body,
@@ -144,8 +142,7 @@ const coverSize = 126;
 const coverShare = 100 * coverSize / profileWidth;
 
 function spotifyPanel(data) {
-  const logo = icon.replace('<svg ', '<svg x="20" y="2" width="51" height="51" ');
-  const heading = logo + text(82, 32, 'SPOTIFY', caption);
+  const heading = text(22, 32, 'SPOTIFY', caption);
   if (data.state) {
     return panel({
       height: 87, overlay: catOverlay('spotify', profileWidth, 87), seed: 4017, title: `Spotify. ${data.state}.`,
@@ -160,8 +157,8 @@ function spotifyPanel(data) {
     width, height, overlay: catOverlay('spotify', width, height, { leftInset }), seed: 4017,
     title: `Spotify. ${data.title} by ${data.artists}. Playing at ${data.checked}.`,
     body: heading + text(width - 25, 32, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
-      + text(22, 78, fit(data.title, data.cover ? 35 : 42), { size: 33, weight: 650 })
-      + text(22, 109, fit(data.artists, 27), { size: 25, color: '#ddd' })
+      + text(22, 78, fit(data.title, data.cover ? 35 : 42), { size: 29 })
+      + text(22, 109, fit(data.artists, 27), { size: 23, color: '#ddd' })
       + text(width - 25, 109, data.checked, { size: 20, color: '#bcbcbc', anchor: 'end' }),
   });
 }
