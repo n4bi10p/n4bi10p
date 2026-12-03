@@ -101,7 +101,7 @@ function label(x, y, value, size = 24, color = '#f5f5f5', anchor = 'start') {
 }
 
 function strip(height, title, body) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="${height}" viewBox="0 0 840 ${height}" role="img">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="${height}" viewBox="0 0 840 ${height}" preserveAspectRatio="none" role="img">
 <title>${escape(title)}</title>
 <path fill="#969696" d="M0 0h840v${height}H0z"/>
 <path fill="#0f0f0f" d="M2 0h836v${height - 2}H2z"/>
@@ -155,8 +155,8 @@ const codingAlt = waka.state ? `WakaTime. ${waka.state}.`
 const spotifyAlt = spotify.state ? `Spotify. ${spotify.state}.`
   : `Spotify. ${spotify.title} by ${spotify.artists}. Playing at ${spotify.checked}.`;
 const block = [
-  `<img align="absmiddle" width="100%" src="assets/mono/coding.svg" alt="${escape(codingAlt)} I use Arch btw!"><br>`,
-  `<a href="${spotify.url ?? spotifyHome}"><img align="absmiddle" width="100%" src="assets/mono/spotify.svg" alt="${escape(spotifyAlt)}"></a><br>`,
+  `<div><img align="absmiddle" width="100%" src="assets/mono/coding.svg" alt="${escape(codingAlt)} I use Arch btw!"></div>`,
+  `<div><a href="${spotify.url ?? spotifyHome}"><img align="absmiddle" width="100%" src="assets/mono/spotify.svg" alt="${escape(spotifyAlt)}"></a></div>`,
 ].join('\n');
 await Promise.all([
   writeFile(new URL('assets/mono/coding.svg', repo), codingPanel(waka)),
