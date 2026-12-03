@@ -1,0 +1,52 @@
+name: Refresh profile activity
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/profile/**'
+      - '.github/workflows/profile-activity.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-activity-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Fetch and render activity
+        id: render
+        continue-on-error: true
+        env:
+          WAKATIME_TOKEN: ${{ secrets.WAKATIME_TOKEN }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        run: node .github/profile/activity.mjs
+      - name: Publish updated panels
+        run: |
+          git add -- readme.md assets/mono/coding.svg assets/mono/spotify.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Refresh profile activity'
+          git push origin HEAD:refs/heads/main
+      - name: Report activity API failures
+        if: steps.render.outcome == 'failure'
+        run: exit 1
