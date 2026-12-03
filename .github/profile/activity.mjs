@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { escape, panel, text } from './appearance.mjs';
 import { catOverlay } from './cat.mjs';
 
@@ -163,13 +164,13 @@ function spotifyPanel(data) {
   });
 }
 
-function spotifyRow(data, alt) {
+function spotifyRow(data, alt, path) {
   const link = data.url ?? spotifyHome;
   const cover = data.cover
     ? `<a href="${data.cover.url ?? link}"><img align="absmiddle" width="${coverShare}%" src="${escape(data.cover.image)}" alt="${escape(data.cover.alt)}"></a>`
     : '';
   const panelShare = data.cover ? 100 - coverShare : 100;
-  return `<div>${cover}<a href="${link}"><img align="absmiddle" width="${panelShare}%" src="assets/mono/spotify.svg" alt="${escape(alt)}"></a></div>`;
+  return `<div>${cover}<a href="${link}"><img align="absmiddle" width="${panelShare}%" src="${path}" alt="${escape(alt)}"></a></div>`;
 }
 
 const hasSpotify = ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN']
@@ -182,19 +183,34 @@ const [waka, spotify] = await Promise.all([
 const readme = new URL('readme.md', repo);
 const contents = await readFile(readme, 'utf8');
 const region = /(?<=<!-- activity:start -->\n)[\s\S]*?(?=\n<!-- activity:end -->)/;
-if (!region.test(contents)) throw new Error('README activity markers missing');
+const previous = contents.match(region)?.[0];
+if (!previous) throw new Error('README activity markers missing');
 const codingAlt = waka.state ? `WakaTime. ${waka.state}.`
   : `WakaTime. ${waka.today} today in IST. ${waka.week} in seven days. ${waka.blocks} coding blocks today.`;
 const spotifyAlt = spotify.state ? `Spotify. ${spotify.state}.`
   : `Spotify. ${spotify.title} by ${spotify.artists}. Playing at ${spotify.checked}.`;
+// A new URL prevents stale SVGs from being reused by the profile image cache.
+const illustrations = new Map([
+  ['coding', codingPanel(waka)],
+  ['spotify', spotifyPanel(spotify)],
+].map(([name, svg]) => {
+  const version = createHash('sha256').update(svg).digest('hex').slice(0, 16);
+  return [name, { path: `assets/activity/${name}-${version}.svg`, svg }];
+}));
+const codingPath = illustrations.get('coding').path;
+const spotifyPath = illustrations.get('spotify').path;
 const block = [
-  `<div><img align="absmiddle" width="100%" src="assets/mono/coding.svg" alt="${escape(codingAlt)} I use Arch btw!"></div>`,
-  spotifyRow(spotify, spotifyAlt),
+  `<div><img align="absmiddle" width="100%" src="${codingPath}" alt="${escape(codingAlt)} I use Arch btw!"></div>`,
+  spotifyRow(spotify, spotifyAlt, spotifyPath),
 ].join('\n');
-await Promise.all([
-  writeFile(new URL('assets/mono/coding.svg', repo), codingPanel(waka)),
-  writeFile(new URL('assets/mono/spotify.svg', repo), spotifyPanel(spotify)),
-  writeFile(readme, contents.replace(region, () => block)),
-]);
+
+await mkdir(new URL('assets/activity/', repo), { recursive: true });
+await Promise.all([...illustrations.values()].map(({ path, svg }) => writeFile(new URL(path, repo), svg)));
+await writeFile(readme, contents.replace(region, () => block));
+
+const oldPaths = [...previous.matchAll(/src="(assets\/activity\/(?:coding|spotify)-[0-9a-f]{16}\.svg)"/g)]
+  .map(([, path]) => path)
+  .filter((path) => path !== codingPath && path !== spotifyPath);
+await Promise.all(oldPaths.map((path) => rm(new URL(path, repo), { force: true })));
 // Let Actions publish the explicit unavailable state, then flag the failed API check.
 if (waka.failed || spotify.failed) process.exitCode = 1;
