@@ -69,6 +69,21 @@ async function coding() {
   return { today: formatHours(seconds(daily)), week: formatHours(weekly), blocks: blocks.length };
 }
 
+function albumCover(album) {
+  if (!Array.isArray(album?.images)) return null;
+  const images = album.images.filter((image) =>
+    typeof image?.url === 'string' && /^https:\/\/(?:i\.scdn\.co|image-cdn-[a-z]{2}\.spotifycdn\.com)\/image\/[a-z0-9]+$/i.test(image.url)
+    && (image.width == null || image.height == null || image.width === image.height));
+  const image = images.findLast(({ width }) => width >= 256) ?? images[0];
+  if (!image) return null;
+  const name = typeof album.name === 'string' && clean(album.name);
+  return {
+    image: image.url,
+    alt: name ? `Album artwork for ${name}` : 'Album artwork',
+    url: /^[a-zA-Z0-9]{22}$/.test(album.id ?? '') ? `${spotifyHome}album/${album.id}` : null,
+  };
+}
+
 async function playing() {
   const client = Buffer.from(`${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`).toString('base64');
   const token = await json('https://accounts.spotify.com/api/token', {
@@ -92,6 +107,7 @@ async function playing() {
   const artists = track.artists.map(({ name }) => clean(name)).join(', ');
   return {
     title: clean(track.name), artists, url: `${spotifyHome}track/${track.id}`,
+    cover: albumCover(track.album),
     checked: `${today} · ${timeFormat.format(now)} IST`,
   };
 }
@@ -123,22 +139,40 @@ function fit(value, max) {
   return characters.length > max ? `${characters.slice(0, max - 1).join('')}…` : value;
 }
 
+const profileWidth = 840;
+const coverSize = 126;
+const coverShare = 100 * coverSize / profileWidth;
+
 function spotifyPanel(data) {
-  const logo = icon.replace('<svg ', '<svg x="22" y="16" width="57" height="57" ');
-  const heading = text(102, 32, 'SPOTIFY', caption);
+  const logo = icon.replace('<svg ', '<svg x="20" y="2" width="51" height="51" ');
+  const heading = logo + text(82, 32, 'SPOTIFY', caption);
   if (data.state) {
     return panel({
-      height: 87, overlay: catOverlay('spotify', 840, 87), seed: 4017, title: `Spotify. ${data.state}.`,
-      body: logo + heading + text(102, 68, data.state, { size: 26, color: '#ddd' }),
+      height: 87, overlay: catOverlay('spotify', profileWidth, 87), seed: 4017, title: `Spotify. ${data.state}.`,
+      body: heading + text(22, 73, data.state, { size: 26, color: '#ddd' }),
     });
   }
+  // The two adjacent images use the same source height and proportional widths.
+  const leftInset = data.cover ? coverSize : 0;
+  const width = profileWidth - leftInset;
+  const height = data.cover ? coverSize : 133;
   return panel({
-    height: 133, overlay: catOverlay('spotify', 840, 133), seed: 4017, title: `Spotify. ${data.title} by ${data.artists}. Playing at ${data.checked}.`,
-    body: logo + heading + text(815, 31, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
-      + text(102, 76, fit(data.title, 39), { size: 33, weight: 650 })
-      + text(102, 111, fit(data.artists, 27), { size: 25, color: '#ddd' })
-      + text(815, 111, data.checked, { size: 20, color: '#bcbcbc', anchor: 'end' }),
+    width, height, overlay: catOverlay('spotify', width, height, { leftInset }), seed: 4017,
+    title: `Spotify. ${data.title} by ${data.artists}. Playing at ${data.checked}.`,
+    body: heading + text(width - 25, 32, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
+      + text(22, 78, fit(data.title, data.cover ? 35 : 42), { size: 33, weight: 650 })
+      + text(22, 109, fit(data.artists, 27), { size: 25, color: '#ddd' })
+      + text(width - 25, 109, data.checked, { size: 20, color: '#bcbcbc', anchor: 'end' }),
   });
+}
+
+function spotifyRow(data, alt) {
+  const link = data.url ?? spotifyHome;
+  const cover = data.cover
+    ? `<a href="${data.cover.url ?? link}"><img align="absmiddle" width="${coverShare}%" src="${escape(data.cover.image)}" alt="${escape(data.cover.alt)}"></a>`
+    : '';
+  const panelShare = data.cover ? 100 - coverShare : 100;
+  return `<div>${cover}<a href="${link}"><img align="absmiddle" width="${panelShare}%" src="assets/mono/spotify.svg" alt="${escape(alt)}"></a></div>`;
 }
 
 const hasSpotify = ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN']
@@ -158,7 +192,7 @@ const spotifyAlt = spotify.state ? `Spotify. ${spotify.state}.`
   : `Spotify. ${spotify.title} by ${spotify.artists}. Playing at ${spotify.checked}.`;
 const block = [
   `<div><img align="absmiddle" width="100%" src="assets/mono/coding.svg" alt="${escape(codingAlt)} I use Arch btw!"></div>`,
-  `<div><a href="${spotify.url ?? spotifyHome}"><img align="absmiddle" width="100%" src="assets/mono/spotify.svg" alt="${escape(spotifyAlt)}"></a></div>`,
+  spotifyRow(spotify, spotifyAlt),
 ].join('\n');
 await Promise.all([
   writeFile(new URL('assets/mono/coding.svg', repo), codingPanel(waka)),

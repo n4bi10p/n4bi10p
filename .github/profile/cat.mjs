@@ -22,11 +22,9 @@ function speechLayout(section, width, spriteHeight) {
   return { fontSize, padding, height, tipY, y, clearance: 4 - y };
 }
 
-function speech(section, width, layout) {
+function speech(section, width, catX, layout) {
   if (!layout) return '';
   const [start, end] = section.greet;
-  const [, stopX] = section.path.find(([t]) => t === start);
-  const catX = stopX * width;
   const { fontSize, padding, height, tipY, y } = layout;
   const base = y + height;
 
@@ -43,16 +41,18 @@ ${text(x + padding, y + fontSize + padding - 2, greeting, { size: fontSize, weig
   }).join('');
 }
 
-export function catOverlay(name, width, height, { column = 0, row = 0 } = {}) {
+export function catOverlay(name, width, height, { column = 0, row = 0, leftInset = 0 } = {}) {
   const section = route[name];
   const { path } = section;
   const tile = name === 'links';
-  const sceneWidth = tile ? width * 4 : width;
-  const offsetX = tile ? width * column : 0;
+  const sceneWidth = tile ? width * 4 : width + leftInset;
+  const offsetX = tile ? width * column : leftInset;
   const offsetY = tile ? height * row : 0;
   const size = tile ? 37 : width < 500 ? 36 : 48;
   const spriteHeight = size * 28 / 32;
   const layout = speechLayout(section, width, spriteHeight);
+  const stop = layout && path.find(([t]) => t === section.greet[0]);
+  const speechX = stop ? stop[1] * sceneWidth - offsetX : 0;
   const steps = [path[0], ...path, path.at(-1)];
   const times = [0, ...path.map(([t]) => time(t, route.seconds)), 1].join(';');
   const positions = steps.map(([t, x, y]) => {
@@ -79,6 +79,6 @@ ${intermittent(start, end, route.seconds)}
 <svg x="${-size / 2}" y="${-spriteHeight / 2}" width="${size}" height="${spriteHeight}" viewBox="0 0 32 28" overflow="hidden">
 <image width="96" height="28" href="data:image/png;base64,${sprite}" style="image-rendering:pixelated"><animate attributeName="x" values="0;-32;0" dur=".46s" calcMode="discrete" repeatCount="indefinite"/></image>
 </svg></g>
-${speech(section, width, layout)}
+${speech(section, width, speechX, layout)}
 </g></g>`;
 }
