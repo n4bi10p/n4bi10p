@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { escape, panel, text } from './appearance.mjs';
 
 const zone = 'Asia/Kolkata';
 const repo = new URL('../../', import.meta.url);
@@ -12,8 +13,6 @@ const timeFormat = new Intl.DateTimeFormat('en-GB', {
 });
 const today = dateFormat.format(now);
 
-const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const escape = (value) => value.replace(/[&<>"']/g, (char) => entities[char]);
 const clean = (value) => value.replace(/[\p{Cc}\p{Cs}\uFFFE\uFFFF]/gu, ' ').trim();
 
 async function json(url, options = {}) {
@@ -96,30 +95,26 @@ async function playing() {
   };
 }
 
-function label(x, y, value, size = 24, color = '#f5f5f5', anchor = 'start') {
-  return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}">${escape(value)}</text>`;
-}
-
-function strip(height, title, body) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="${height}" viewBox="0 0 840 ${height}" preserveAspectRatio="none" role="img">
-<title>${escape(title)}</title>
-<path fill="#969696" d="M0 0h840v${height}H0z"/>
-<path fill="#0f0f0f" d="M2 0h836v${height - 2}H2z"/>
-<g font-family="monospace">${body}</g>
-</svg>\n`;
-}
+const caption = { size: 20, color: '#bcbcbc', weight: 650, tracking: 2 };
 
 function codingPanel(data) {
-  const heading = `${label(22, 30, 'WAKATIME', 24)}${label(818, 30, '“I use Arch btw!”', 24, '#ddd', 'end')}`;
+  const heading = text(23, 32, 'WAKATIME', caption)
+    + text(815, 32, '“I use Arch btw!”', { size: 24, anchor: 'end' });
+  const rule = '<path d="M22 45h796" stroke="#535353"/>';
   if (data.state) {
-    return strip(83, `WakaTime. ${data.state}. I use Arch btw!`,
-      `${heading}${label(22, 65, data.state, 24, '#bcbcbc')}`);
+    return panel({
+      height: 91, seed: 2290, title: `WakaTime. ${data.state}. I use Arch btw!`,
+      body: heading + rule + text(23, 76, data.state, { size: 26, color: '#ccc' }),
+    });
   }
-  const stats = [[22, 'TODAY · IST', data.today], [306, 'LAST 7 DAYS', data.week], [593, 'BLOCKS TODAY', String(data.blocks)]];
-  const body = stats.map(([x, caption, value]) =>
-    `${label(x, 59, caption, 19, '#bcbcbc')}${label(x, 94, value, 30)}`).join('');
-  return strip(108, `WakaTime. ${data.today} today in IST, ${data.week} in seven days, ${data.blocks} coding blocks today. I use Arch btw!`,
-    `${heading}<path d="M22 39h796" stroke="#555"/>${body}`);
+  const stats = [[23, 'TODAY · IST', data.today], [303, 'LAST 7 DAYS', data.week], [584, 'BLOCKS TODAY', String(data.blocks)]];
+  const body = stats.map(([x, label, value]) =>
+    text(x, 71, label, { ...caption, size: 21, tracking: 1.4 })
+    + text(x, 111, value, { size: 37, weight: 650 })).join('');
+  return panel({
+    height: 126, seed: 2290, title: `WakaTime. ${data.today} today in IST, ${data.week} in seven days, ${data.blocks} coding blocks today. I use Arch btw!`,
+    body: heading + rule + body,
+  });
 }
 
 function fit(value, max) {
@@ -128,15 +123,21 @@ function fit(value, max) {
 }
 
 function spotifyPanel(data) {
-  const logo = icon.replace('<svg ', '<svg x="22" y="13" width="56" height="56" ');
+  const logo = icon.replace('<svg ', '<svg x="22" y="16" width="57" height="57" ');
+  const heading = text(102, 32, 'SPOTIFY', caption);
   if (data.state) {
-    return strip(83, `Spotify. ${data.state}.`,
-      `${logo}${label(104, 32, 'SPOTIFY', 21, '#bcbcbc')}${label(104, 65, data.state)}`);
+    return panel({
+      height: 87, seed: 4017, title: `Spotify. ${data.state}.`,
+      body: logo + heading + text(102, 68, data.state, { size: 26, color: '#ddd' }),
+    });
   }
-  return strip(114, `Spotify. ${data.title} by ${data.artists}. Playing at ${data.checked}.`,
-    `${logo}${label(104, 30, 'SPOTIFY / PLAYING AT LAST CHECK', 20, '#bcbcbc')}
-${label(104, 62, fit(data.title, 43), 27)}${label(104, 92, fit(data.artists, 34), 22, '#ddd')}
-${label(818, 92, data.checked, 18, '#bcbcbc', 'end')}`);
+  return panel({
+    height: 133, seed: 4017, title: `Spotify. ${data.title} by ${data.artists}. Playing at ${data.checked}.`,
+    body: logo + heading + text(815, 31, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
+      + text(102, 76, fit(data.title, 39), { size: 33, weight: 650 })
+      + text(102, 111, fit(data.artists, 27), { size: 25, color: '#ddd' })
+      + text(815, 111, data.checked, { size: 20, color: '#bcbcbc', anchor: 'end' }),
+  });
 }
 
 const hasSpotify = ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN']
