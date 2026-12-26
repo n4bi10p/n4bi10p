@@ -102,30 +102,22 @@ async function albumCover(album) {
 }
 
 async function playing() {
-  const client = Buffer.from(`${process.env.SPOTIFY_CLIENT_ID}:${process.env.SPOTIFY_CLIENT_SECRET}`).toString('base64');
-  const token = await json('https://accounts.spotify.com/api/token', {
-    method: 'POST',
-    headers: { Authorization: `Basic ${client}` },
-    body: new URLSearchParams({
-      grant_type: 'refresh_token', refresh_token: process.env.SPOTIFY_REFRESH_TOKEN,
-    }),
-  });
-  if (typeof token?.access_token !== 'string' || !token.access_token) throw new Error('Missing access token');
-  const data = await json('https://api.spotify.com/v1/me/player/currently-playing', {
-    headers: { Authorization: `Bearer ${token.access_token}` },
-  });
-  if (!data?.is_playing) return { state: 'Nothing playing at last check' };
-  const track = data.item;
-  // Local files, ads, and episodes do not have a public Spotify track link.
-  if (track?.type !== 'track' || track.is_local || !/^[a-zA-Z0-9]{22}$/.test(track.id ?? '')) {
-    return { state: 'No shareable track at last check' };
+  const data = await json('https://n4bi10p.dev/activity/spotify.json');
+  if (!data) return { state: 'No recently played song available' };
+  if (!/^[a-zA-Z0-9]{22}$/.test(data.id ?? '') || typeof data.title !== 'string'
+    || typeof data.artists !== 'string' || !['playing', 'recent', 'last-seen'].includes(data.status)) {
+    throw new Error('Invalid track');
   }
-  if (typeof track.name !== 'string' || !Array.isArray(track.artists)) throw new Error('Invalid track');
-  const artists = track.artists.map(({ name }) => clean(name)).join(', ');
+  const updated = new Date(data.updatedAt);
+  if (!Number.isFinite(updated.getTime())) throw new Error('Invalid check time');
+  const live = data.status === 'playing' && now - updated >= 0 && now - updated < 120_000;
+  const played = data.status === 'recent' ? new Date(data.playedAt) : updated;
+  if (!Number.isFinite(played.getTime())) throw new Error('Invalid playback time');
   return {
-    title: clean(track.name), artists, url: `${spotifyHome}track/${track.id}`,
-    cover: await albumCover(track.album),
-    checked: `${today} · ${timeFormat.format(now)} IST`,
+    title: clean(data.title), artists: clean(data.artists), url: `${spotifyHome}track/${data.id}`,
+    label: live ? 'PLAYING AT LAST CHECK' : data.status === 'recent' ? 'LAST PLAYED' : 'LAST HEARD',
+    cover: await albumCover({ images: data.cover ? [{url:data.cover, width:300, height:300}] : [] }),
+    checked: `${dateFormat.format(played)} · ${timeFormat.format(played)} IST`,
   };
 }
 
@@ -181,7 +173,7 @@ function spotifyPanel(data) {
     : '';
   const markup = panel({
     id, height, seed: 4017,
-    body: artwork + heading + text(profileWidth - 25, 32, 'PLAYING AT LAST CHECK', { ...caption, size: 18, anchor: 'end' })
+    body: artwork + heading + text(profileWidth - 25, 32, data.label, { ...caption, size: 18, anchor: 'end' })
       + text(left, 78, fit(data.title, data.cover ? 35 : 42), { size: 29 })
       + text(left, 109, fit(data.artists, 27), { size: 23, color: '#ddd' })
       + text(profileWidth - 25, 109, data.checked, { size: 20, color: '#bcbcbc', anchor: 'end' }),
@@ -189,11 +181,9 @@ function spotifyPanel(data) {
   return { id, height, markup };
 }
 
-const hasSpotify = ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN']
-  .every((name) => process.env[name]);
 const [waka, spotify] = await Promise.all([
   snapshot('WakaTime', process.env.WAKATIME_TOKEN, coding),
-  snapshot('Spotify', hasSpotify, playing),
+  snapshot('Spotify', true, playing),
 ]);
 
 const readme = new URL('readme.md', repo);
@@ -205,7 +195,7 @@ if (previous === undefined || !linksRegion.test(contents)) throw new Error('READ
 const codingAlt = waka.state ? `WakaTime. ${waka.state}.`
   : `WakaTime. ${waka.today} today in IST. ${waka.week} in seven days. ${waka.blocks} coding blocks today.`;
 const spotifyAlt = spotify.state ? `Spotify. ${spotify.state}.`
-  : `Spotify. ${spotify.title} by ${spotify.artists}. Playing at ${spotify.checked}.`;
+  : `Spotify. ${spotify.title} by ${spotify.artists}. ${spotify.label.toLowerCase()} at ${spotify.checked}.`;
 const alt = [
   'Nabil Shaikh (@n4bi10p). cyberpsycho. AI and Web3 developer, 6× hackathon winner, Pune.',
   'Ichigo and a pixel cat under a falling cherry blossom tree.',

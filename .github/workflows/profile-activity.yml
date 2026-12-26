@@ -33,9 +33,6 @@ jobs:
         continue-on-error: true
         env:
           WAKATIME_TOKEN: ${{ secrets.WAKATIME_TOKEN }}
-          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
         run: node .github/profile/activity.mjs
       - name: Publish updated panels
         run: |
